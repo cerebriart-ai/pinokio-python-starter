@@ -1,0 +1,56 @@
+{
+  "run": [
+    {
+      "method": "fs.write",
+      "params": {
+        "path": "app.py",
+        "text": [
+          "from fastapi import FastAPI",
+          "import os",
+          "",
+          "app = FastAPI(title=\"Pinokio Python Starter\")",
+          "",
+          "@app.get(\"/\")",
+          "def root():",
+          "    return {\"ok\": True, \"message\": \"Pinokio + Python is running.\"}",
+          "",
+          "@app.get(\"/hello\")",
+          "def hello(name: str = \"Mate\"):",
+          "    return {\"hello\": name}"
+        ],
+        "join": "{{os.EOL}}"
+      }
+    },
+    {
+      "method": "fs.write",
+      "params": {
+        "path": "requirements.txt",
+        "text": [
+          "fastapi",
+          "uvicorn[standard]"
+        ],
+        "join": "{{os.EOL}}"
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "python -m venv venv"
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "pip install -r requirements.txt",
+        "venv": "venv"
+      }
+    },
+    {
+      "method": "notify",
+      "params": {
+        "html": "Install complete. Click to start \u2192",
+        "href": "./start.json"
+      }
+    }
+  ]
+}

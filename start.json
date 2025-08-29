@@ -1,0 +1,31 @@
+{
+  "run": [
+    {
+      "method": "shell.start"
+    },
+    {
+      "method": "shell.enter",
+      "params": {
+        "message": "uvicorn app:app --host 127.0.0.1 --port 8000",
+        "venv": "venv",
+        "on": [
+          {
+            "event": "/(http:\\/\\/[^\\s]+)/",
+            "return": "{{event.matches[0][1]}}"
+          }
+        ]
+      },
+      "notify": true
+    },
+    {
+      "method": "browser.open",
+      "params": {
+        "uri": "{{input}}",
+        "target": "_blank"
+      }
+    },
+    {
+      "method": "process.wait"
+    }
+  ]
+}
